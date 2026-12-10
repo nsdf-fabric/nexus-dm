@@ -1,4 +1,6 @@
-### 📚 Library
+---
+title: Library
+---
 
 These steps will help you get started with contributing to the [NSDF Dark Matter Library](./library.md)
 

@@ -1,4 +1,6 @@
-### 📄 Documentation
+---
+title: Documentation
+---
 
 These steps will help you get started with contributing to the [NSDF Dark Matter documentation](https://nsdf-fabric.github.io/nexus-dm/)
 

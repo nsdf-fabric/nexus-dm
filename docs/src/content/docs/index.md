@@ -1,12 +1,14 @@
-# Nexus-DM Documentation
+---
+title: Nexus-DM Documentation.
+---
 
-<img src="./assets/team/nexus-dm_logo.png" alt="Nexus DM: networked exchange for dark matter, connect data, code, and community"/>
+![Nexus DM: networked exchange for dark matter, connect data, code, and community](./assets/team/nexus-dm_logo.png)
 
 **Nexus-DM** is a collaborative initiative between the [National Science Data Fabric](https://nationalsciencedatafabric.org/) (NSDF) and partner institutions, including the [University of Colorado Denver](https://clas.ucdenver.edu/physics/amy-roberts-phd) and the University of Minnesota. The project delivers an integrated suite of tools for accessing, visualizing, and analyzing dark matter data. By combining ease of access with scientific depth, the initiative empowers the community to accelerate discovery in dark matter research.
 
 To learn more about the background and goals of this effort, read our paper: _["The Making of a Community Dark Matter Dataset with the National Science Data Fabric"](https://ieeexplore.ieee.org/document/11586030)_.
 
-<img src="./assets/dashboard/nexusdashboard.png" alt="NSDF Dark Matter Dashboard" style="border: 2px solid teal;">
+![NSDF Dark Matter Dashboard](./assets/dashboard/nexusdashboard.png)
 
 This set of guides is designed to help you interact and analyze dark matter datasets such as **R68** and **R76**, using our suite of tools. Whether you are just getting started or diving into advanced workflows, these instructions will walk you through installation, setup, and usage.
 

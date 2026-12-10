@@ -1,4 +1,7 @@
-# Nexus-DM Community
+---
+title: Nexus-DM Community
+description: Join the Nexus-DM community on Zulip to chat, ask questions, and connect with other members.
+---
 
 Join the Nexus-DM community on Zulip to chat, ask questions, and connect with other members.
 

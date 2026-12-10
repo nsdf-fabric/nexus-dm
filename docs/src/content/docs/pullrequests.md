@@ -1,10 +1,12 @@
-## Pull Requests (PR)
+---
+title: Pull Requests (PR)
+---
 
 ### Opening a Pull Request
 
 Once you are done implementing the changes, go ahead and open a pull request in the [nexus-dm repository](https://github.com/nsdf-fabric/nexus-dm/pulls).
 
-[Open a PR](https://github.com/nsdf-fabric/nexus-dm/pulls){ .md-button}
+[Open a PR](https://github.com/nsdf-fabric/nexus-dm/pulls)
 
 You will need to set the **compare** branch to new branch you created in your forked branch, and the **base** branch should be **main**.
 
