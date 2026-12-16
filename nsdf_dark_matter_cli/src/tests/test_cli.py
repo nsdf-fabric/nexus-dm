@@ -143,3 +143,32 @@ class TestListCommand:
 
         result_bytes = result.stdout_bytes
         self._compare_with_golden(result_bytes, golden_files["all"])
+
+class TestDownloadAllWithFileList:
+    def test_all_with_file_list(self, tmp_path, monkeypatch):
+        """--all -f expands every prefix in the file list (no network)"""
+        import nsdf_dark_matter_cli.cli as cli_module
+
+        monkeypatch.setattr(config, "CONFIG_DIR", str(tmp_path))
+        monkeypatch.setattr(config, "CONFIG_FILE", str(tmp_path / "config.json"))
+        monkeypatch.setattr(cli_module, "DATASET", SAMPLE_DATASET)
+
+        downloaded = []
+        monkeypatch.setattr(
+            cli_module,
+            "download_routine",
+            lambda file, progress, output_dir: (downloaded.append(file), (file, None))[1],
+        )
+
+        series_list = tmp_path / "series.txt"
+        series_list.write_text("07180808_1558\n07180808_1608\n", encoding="utf-8")
+
+        result = runner.invoke(app, ["download", "--all", "-f", str(series_list), "-o", str(tmp_path)])
+
+        assert result.exit_code == 0
+        assert sorted(downloaded) == [
+            "07180808_1558_F0001",
+            "07180808_1558_F0002",
+            "07180808_1558_F0010",
+            "07180808_1608_F0001",
+        ]

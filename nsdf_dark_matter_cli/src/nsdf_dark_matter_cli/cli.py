@@ -86,8 +86,8 @@ def ls(prefix: Annotated[str, typer.Option("--prefix","-p",help="List all files 
 @app.command()
 def download(
     filename: Annotated[ str, typer.Argument( help="The name of the file to download, i.e, 07180808_1558_F0001"), ] = "",
-    filelist: Annotated[str, typer.Option("--file-list", "-f", help="A path to a text file listing the files to download")] = "",
-    all_series: Annotated[bool, typer.Option("--all", "-a", help="Download all the dumps of a series, i.e, 07180808_1558")] = False,
+    filelist: Annotated[str, typer.Option("--file-list", "-f", help="A path to a text file listing the files or series to download")] = "",
+    all_series: Annotated[bool, typer.Option("--all", "-a", help="Download all the dumps of a series or a file of series list, i.e, 07180808_1558")] = False,
     output_dir: Annotated[Optional[str], typer.Option("--output-dir", "-o", show_default=False, help="Directory to download series files into (overrides the global config)")] = None
 ):
     """
@@ -96,32 +96,70 @@ def download(
     output_dir = output_dir or get_output_dir()
     files = set()
     errors = []
-    # check if filelist flag is provided
+    inputs = []
+
     if filelist:
         if os.path.exists(filelist):
-            with open(filelist, "r") as f:
-                for line in f:
-                    files.add(line.strip())
+            with open(filelist, "r", encoding="utf-8") as f:
+                inputs.extend(
+                    line.strip()
+                    for line in f
+                    if line.strip()
+                )
         else:
-            errors.append(f"[bold red]path: {filelist} does not exists [/bold red]")
-    elif all_series:
-        prefix = filename.strip()
-        if not prefix:
-            richprint("[bold red]Must provide a prefix when using --all[/bold red]")
+            errors.append(
+                f"[bold red]Path does not exist: {filelist}[/bold red]"
+            )
+
+    if all_series:
+        positional_prefix = filename.strip()
+
+        if positional_prefix:
+            inputs.append(positional_prefix)
+
+        if not inputs:
+            richprint(
+                "[bold red]Must provide a prefix or a file list "
+                "when using --all[/bold red]"
+            )
             raise typer.Exit(code=1)
 
-        matches = expand_prefix(prefix, DATASET)
-        if not matches:
-            richprint(f"[bold red]No files found matching prefix {prefix}[/bold red]")
+        unmatched_prefixes = []
+
+        for prefix in inputs:
+            matches = expand_prefix(prefix, DATASET)
+
+            if not matches:
+                unmatched_prefixes.append(prefix)
+            else:
+                files.update(matches)
+
+        if unmatched_prefixes:
+            for prefix in unmatched_prefixes:
+                errors.append(
+                    f"[bold red]No files found matching prefix "
+                    f"{prefix}[/bold red]"
+                )
+
+            for error in errors:
+                richprint(error)
+
             raise typer.Exit(code=1)
 
-        files.update(matches)
     else:
-        files.add(filename.strip())
+        if filename.strip():
+            files.add(filename.strip())
+
+        files.update(inputs)
 
     if len(files) < 1:
-        richprint("[bold red]Must provide at least 1 file[/bold red]")
-        return
+        for error in errors:
+            richprint(error)
+
+        if not errors:
+            richprint("[bold red]Must provide at least 1 file[/bold red]")
+
+        raise typer.Exit(code=1)
 
     with progress:
         with ThreadPoolExecutor(max_workers=min(len(files), 16)) as executor:
