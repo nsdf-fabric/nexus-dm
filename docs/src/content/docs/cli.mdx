@@ -132,6 +132,8 @@ The CLI supports a global configuration to set defaults, such as the output dire
 nsdf-cli config
 ```
 
+![Terminal showing CLI config output](./assets/cli/cli-view-config.gif)
+
 This displays the current global output directory and global endpoint.
 
 #### Set a global output directory
@@ -142,17 +144,23 @@ By default, idx files are downloaded to `./idx` folder relative to where the com
 nsdf-cli config --output-global /path/to/output
 ```
 
+![Terminal showing setting the output directory of the CLI's downloads](./assets/cli/cli-output-dir.gif)
+
 You can also override the global output directory on a per-download basis using the `-o` flag:
 
 ```bash
 nsdf-cli download 07180827_0000_F0001 -o /path/to/output
 ```
 
+![Terminal showing downloading a file to a specified path](./assets/cli/cli-download-to-dir.gif)
+
 #### Set a global endpoint
 
 ```bash
 nsdf-cli config --endpoint https://example.com
 ```
+
+![Terminal showing setting the global endpoint for downloads](./assets/cli/cli-endpoint.gif)
 
 This changes the global endpoint from which the CLI downloads datasets. Use this if you need to point the CLI to a different data server.
 
@@ -161,6 +169,8 @@ This changes the global endpoint from which the CLI downloads datasets. Use this
 ```bash
 nsdf-cli config --reset
 ```
+
+![Terminal showing resetting all configurations to defaults](./assets/cli/cli-reset-config.gif)
 
 This resets all configuration values back to their defaults.
 
@@ -199,6 +209,8 @@ Want every file that shares a prefix? Pass the `--all` (or `-a`) flag and give j
 ```bash
 nsdf-cli download 07180808_1558 --all
 ```
+
+![Terminal showing CLI download command passing the -all flag. It downloads all files with the specified prefix](./assets/cli/cli-download-all.gif)
 
 This downloads all matching files, e.g. `07180808_1558_F0001` through `07180808_1558_F0010`.
 
@@ -246,11 +258,15 @@ To remove all downloaded series from the global output directory:
 nsdf-cli prune
 ```
 
+![Terminal showing pruning downloaded files with confirmation](./assets/cli/cli-prune.gif)
+
 To skip the confirmation prompt:
 
 ```bash
 nsdf-cli prune --force
 ```
+
+![Terminal showing pruning downloaded files with the --force flag](./assets/cli/cli-prune-force.gif)
 
 ## Next Steps
 
