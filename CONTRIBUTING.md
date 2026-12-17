@@ -1,3 +1,5 @@
+# Contributing
+
 Contributions are always welcome, no matter how large or small. Before contributing, please read the [Code of Conduct](./CODE_OF_CONDUCT.md) and follow the directions below:
 
 ## Communication Style
