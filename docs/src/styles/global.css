@@ -1,0 +1,58 @@
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  /* Your preferred text font. Starlight uses a system font stack by default. */
+  --font-sans: 'Roboto';
+  /* Your preferred code font. Starlight uses system monospace fonts by default. */
+  --font-mono: 'Roboto Mono';
+}
+
+/* Un-bold content headings (Starlight defaults them to font-weight: 600).
+   Kept outside any @layer so it overrides Starlight's `starlight` layer. */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	font-weight: 400;
+}
+
+/* Top bar: use the theme's accent (highlight) color, with the site title in
+   the theme's text color so it stays readable on the accent. Kept outside any
+   @layer so it overrides Starlight's `starlight.core` layer. */
+.header {
+	background-color: var(--sl-color-text-accent);
+}
+.site-title {
+	color: var(--sl-color-text-invert);
+}
+
+/* Dark theme: turquoise highlight color. Overrides the accent family so
+   links, active items, the header bar (text-accent) and the title
+   (text-invert) all follow. Non-layered, so it beats Starlight's layered
+   accent definitions. Light theme is untouched (stays indigo). */
+:root[data-theme='dark'] {
+	--sl-color-accent: hsl(170, 60%, 22%);
+	--sl-color-accent-high: hsl(170, 60%, 35%);
+	--sl-color-accent-low: hsl(175, 67%, 13%);
+}
+
+/* Theme switcher + social links: match the site title color.
+   Starlight colors these gray-2 / text-accent inside its `starlight.core`
+   layer; non-layered rules override them. */
+.header starlight-theme-select label,
+.header .social-icons a {
+	color: var(--sl-color-text-invert);
+}
+
+/* Subtle hover instead of Starlight's jump to --sl-color-white.
+   The title color is light (white) in light mode and dark (accent-low) in
+   dark mode, so darken in light and lighten in dark. */
+:root[data-theme='light'] .header starlight-theme-select label:hover,
+:root[data-theme='light'] .header .social-icons a:hover {
+	color: color-mix(in srgb, var(--sl-color-text-invert) 82%, black);
+}
+:root[data-theme='dark'] .header starlight-theme-select label:hover,
+:root[data-theme='dark'] .header .social-icons a:hover {
+	color: color-mix(in srgb, var(--sl-color-text-invert) 82%, white);
+}

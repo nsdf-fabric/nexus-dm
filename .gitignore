@@ -11,3 +11,4 @@ configuration.yml
 site
 *.venv
 */*.venv
+.agent
